@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from "react";
 const VIDEO_SRC = "/media/fdv-hero.mp4";
 const POSTER_SRC = "/media/fdv-hero-poster.jpg";
 
-// Client-only, decorative background scoped to whichever positioned
-// ancestor renders it (the hero section) — never blocks the initial HTML
+// Client-only, decorative background fixed behind the whole page (it
+// stays put while every section scrolls over it) — never blocks the initial HTML
 // paint of the headline or copy, since it only starts loading after
 // mount and sits in an absolutely positioned layer clipped to that
 // ancestor. Strictly decorative: aria-hidden, no controls, no pointer
@@ -61,10 +61,10 @@ export function HeroBookVideo() {
   if (!ready) return null;
 
   return (
-    <div aria-hidden="true" className="hero-media-background">
+    <div aria-hidden="true" className="page-media-background">
       <video
         ref={videoRef}
-        className="hero-media-video"
+        className="page-media-video"
         src={VIDEO_SRC}
         poster={POSTER_SRC}
         autoPlay={!reduceMotion}

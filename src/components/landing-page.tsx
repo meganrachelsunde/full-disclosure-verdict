@@ -16,7 +16,6 @@ import {
 import { EvidencePlanes } from "@/components/evidence-planes";
 import { PayButton } from "@/components/pay-button";
 import { HeroBookVideo } from "@/components/hero-book-video";
-import { ProcessBookVideo } from "@/components/process-book-video";
 import { Reveal } from "@/components/reveal";
 import { ScrollScreening } from "@/components/scroll-screening";
 import { DemonstrationExplorer } from "@/components/demonstration-explorer";
@@ -193,7 +192,8 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
     process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") ?? false;
 
   return (
-    <>
+    <div className="relative isolate flex flex-1 flex-col">
+      <HeroBookVideo />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -272,7 +272,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
       <main id="main-content" className="flex flex-col">
         {/* Hero */}
         <section id="hero" className="relative overflow-hidden border-b border-white/[0.06]">
-          <HeroBookVideo />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(200,169,104,0.08),transparent)]" />
           <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28">
             <div className="hero-glass-panel max-w-xl p-8 sm:p-10 lg:p-12">
@@ -303,7 +302,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             no divider between them so the footage reads as a single
             band behind both. */}
         <div className="relative overflow-hidden border-b border-white/[0.06]">
-          <ProcessBookVideo />
 
           {/* Process */}
           <section id="process">
@@ -777,6 +775,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
           </p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

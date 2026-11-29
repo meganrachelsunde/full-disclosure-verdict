@@ -863,3 +863,44 @@
     transition: none;
   }
 }
+
+/* Whole-page filmed backdrop: the page-turn footage is fixed to the
+   viewport and every section scrolls over it. The page wrapper is an
+   isolated stacking context, so z-index -1 keeps it behind content
+   without dropping below the body background. The scrim is even and
+   heavier than the old hero-only treatment because text now sits on it
+   across the full width of every section. */
+.page-media-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #060809;
+  background-image: url("/media/fdv-hero-poster.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.page-media-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 9, 0.62) 0%,
+    rgba(6, 8, 9, 0.8) 45%,
+    rgba(6, 8, 9, 0.86) 100%
+  );
+}
+
+.page-media-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  filter: sepia(0.32) saturate(0.75) brightness(0.85) contrast(1.2);
+}

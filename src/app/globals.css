@@ -886,12 +886,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 8, 9, 0.62) 0%,
-    rgba(6, 8, 9, 0.8) 45%,
-    rgba(6, 8, 9, 0.86) 100%
-  );
+  /* Light, even tint: the footage reads clearly behind the hero. The
+     sections after the hero add their own darkening (.after-hero). */
+  background: rgba(6, 8, 9, 0.42);
 }
 
 .page-media-video {
@@ -903,4 +900,37 @@
   object-fit: cover;
   opacity: 0.75;
   filter: sepia(0.32) saturate(0.75) brightness(0.85) contrast(1.2);
+}
+
+/* Hero: no panel. A left-weighted scrim keeps the headline legible while
+   the footage stays visible on the right (and above/below on phones). */
+.hero-text-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 8, 9, 0.72) 0%,
+    rgba(6, 8, 9, 0.45) 55%,
+    rgba(6, 8, 9, 0.1) 100%
+  );
+}
+@media (max-width: 767px) {
+  .hero-text-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 8, 9, 0.15) 0%,
+      rgba(6, 8, 9, 0.55) 40%,
+      rgba(6, 8, 9, 0.55) 100%
+    );
+  }
+}
+
+/* Everything after the hero sits on a darker wash that fades in, so body
+   text stays readable while the same fixed footage continues behind it
+   with no hard edge. */
+.after-hero {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 9, 0.2) 0,
+    rgba(6, 8, 9, 0.62) 40vh,
+    rgba(6, 8, 9, 0.66) 100%
+  );
 }

@@ -29,10 +29,10 @@ export type PracticeAreaVariant = "dental" | "litigation";
 const discernmentPoints = [
   "Evidence stays separate from assertion.",
   "Inference stays separate from fact.",
-  "Contradictions are preserved, not quietly resolved.",
+  "Contradictions are preserved, not resolved.",
   "Missing evidence is never counted as proof.",
   "Uncertainty stays visible until a qualified human resolves it.",
-  "Favorable and unfavorable findings get the same scrutiny.",
+  "Both sides’ findings get the same scrutiny.",
 ];
 
 const capabilities = [
@@ -67,27 +67,27 @@ const accountabilityTags = [
   {
     label: "Source",
     description:
-      "Every finding points back to the document and page it came from. Nothing is asserted without a citation into the record.",
+      "Every finding cites its document and page.",
   },
   {
     label: "Chronology",
     description:
-      "Findings stay in sequence, so what came before and after is never lost or reordered to fit a story.",
+      "Findings stay in sequence, never reordered to fit a story.",
   },
   {
     label: "Reasoning path",
     description:
-      "The steps from document to conclusion stay visible, not collapsed into an unexplained result.",
+      "The steps from document to finding stay visible.",
   },
   {
     label: "Confidence level",
     description:
-      "Each finding is marked by how well the record supports it — supported, contradicted, incomplete, or unresolved — never flattened into one verdict.",
+      "Each finding is marked supported, contradicted, incomplete, or unresolved.",
   },
   {
     label: "Unresolved conflicts",
     description:
-      "Contradictions between sources stay side by side for review, not settled in either direction.",
+      "Conflicting sources stay side by side, unsettled.",
   },
 ];
 
@@ -135,11 +135,11 @@ const content: Record<
 > = {
   dental: {
     heroSubline:
-      "Dental and medical-record matters, screened by a dental professional with 15+ years inside the practices that produce the records.",
+      "Dental and medical records, screened by a dental professional with 15+ years in practice.",
     nextStepParagraph:
-      "We do not replace an expert witness. We give you a source-linked read on the record so you can decide whether to retain one. When the record raises questions that need a licensed dental expert, we can connect you with a vetted dental expert witness for formal engagement.",
+      "We don’t replace an expert witness. We give you a source-linked read so you can decide whether to retain one, and can introduce a vetted dental expert if the record calls for it.",
     getStartedStep3:
-      "Your results — plus an expert witness introduction when the record raises questions for a licensed dental expert.",
+      "Your results, plus a dental expert introduction if needed.",
     caseTypePlaceholder: "e.g., dental malpractice",
     identifyingDetailsWarning:
       "No patient names or other identifying details, please — do not enter real records here or in the email this opens.",
@@ -152,9 +152,9 @@ const content: Record<
     heroSubline:
       "For plaintiff and defense counsel — any case type, any party.",
     nextStepParagraph:
-      "We do not replace an expert witness. We give you a source-linked read on the record so you can decide whether to retain one. When the record raises questions that need a licensed expert in the relevant field, we can connect you with a vetted expert witness for formal engagement.",
+      "We don’t replace an expert witness. We give you a source-linked read so you can decide whether to retain one, and can introduce a vetted expert if the record calls for it.",
     getStartedStep3:
-      "Your results — plus an expert witness introduction when the record raises questions for a licensed expert in the relevant field.",
+      "Your results, plus an expert introduction if needed.",
     caseTypePlaceholder: "e.g., personal injury, medical malpractice, contract dispute",
     identifyingDetailsWarning:
       "No client, party, or other identifying details, please — do not enter real records here or in the email this opens.",
@@ -266,32 +266,40 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
 
       <main id="main-content" className="flex flex-col">
         {/* Hero */}
-        <section id="hero" className="relative overflow-hidden border-b border-white/[0.06]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(200,169,104,0.08),transparent)]" />
-          <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <div className="hero-glass-panel max-w-xl p-8 sm:p-10 lg:p-12">
-              <Eyebrow>Case-file screening</Eyebrow>
-              <h1 className="mt-6 max-w-xl font-display text-4xl leading-[1.15] tracking-tight text-ivory sm:text-5xl">
-                We read the record before your expert does.
+        <section id="hero" className="relative flex min-h-[78svh] items-center border-b border-white/[0.06]">
+          <div className="hero-text-scrim pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto w-full max-w-6xl px-6 py-20 sm:py-28">
+            <div className="max-w-2xl">
+              <Eyebrow>Litigation record review</Eyebrow>
+              <h1 className="mt-6 font-display text-4xl leading-[1.12] tracking-tight text-ivory sm:text-6xl">
+                Independent record review for counsel.
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-smoke">
-                A timeline, the contradictions, and what&apos;s missing, each
-                with the page it came from.
+              <p className="mt-6 max-w-xl text-lg leading-8 text-ivory/80">
+                Source-linked chronologies, documented contradictions, and
+                identified gaps, prepared before expert retention.
               </p>
               <p className="mt-4 max-w-xl text-sm text-smoke">
                 {copy.heroSubline}
               </p>
-              <div className="mt-10">
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a
+                  href="#get-started"
+                  className="inline-flex items-center justify-center rounded-md bg-ivory px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-ivory/90"
+                >
+                  Request a screening
+                </a>
                 <a
                   href="#scope"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/15 px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.06]"
+                  className="inline-flex items-center justify-center rounded-md border border-white/20 px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-white/[0.06]"
                 >
-                  Read the scope statement
+                  View scope
                 </a>
               </div>
             </div>
           </div>
         </section>
+
+        <div className="after-hero flex flex-col">
 
         {/* Process + Accountability — one continuous filmed backdrop,
             no divider between them so the footage reads as a single
@@ -307,8 +315,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 The absence of gaps is not the presence of proof.
               </h2>
               <p className="mt-4 text-smoke">
-                A complete file is not a read file. Screening shows what it
-                supports, where it conflicts, and what is still open.
+                A full file isn&apos;t a read one. We show what it supports, where it conflicts, and what&apos;s still open.
               </p>
             </Reveal>
             </div>
@@ -325,15 +332,9 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                 <p>
-                  We do not stop at collection, chronology, or summary. Every
-                  material finding is checked against its source, its place in
-                  the timeline, what contradicts it, and what is missing — with
-                  the reasoning kept beside the result.
+                  Each finding is checked against its source, the timeline, what contradicts it, and what&apos;s missing.
                 </p>
-                <p className="text-ivory">
-                  Organization improves access. Discernment determines what
-                  the record can support.
-                </p>
+                
               </div>
               <Accordion multiple className="mt-8 border-t border-white/[0.08]">
                 {accountabilityTags.map((tag) => (
@@ -351,10 +352,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                   </AccordionItem>
                 ))}
               </Accordion>
-              <p className="mt-12 border-l-2 border-gold/60 pl-6 font-display text-2xl leading-snug text-ivory">
-                We do not replace legal expertise. We preserve the
-                evidentiary distinctions it depends on.
-              </p>
             </Reveal>
             </div>
           </section>
@@ -374,14 +371,9 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                   </h2>
                   <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                     <p>
-                      Research, drafting, and strategy all depend on the same
-                      assumption: that the underlying record is sound.
+                      Research, drafting, and strategy all assume the record is sound. We test that assumption.
                     </p>
-                    <p>
-                      We test that assumption — rebuild the sequence, keep
-                      contradictions visible, name what is missing, and tie
-                      every finding to its source.
-                    </p>
+                    
                   </div>
                   <DifferentiationToggle />
                 </>
@@ -400,9 +392,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                 <p>
-                  Plaintiff or defense, nothing here is tuned toward a
-                  preferred answer. You get what the record supports, what it
-                  contradicts, and what it cannot yet establish.
+                  Plaintiff or defense, the read is the same.
                 </p>
               </div>
             </Reveal>
@@ -415,8 +405,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             <Reveal className="max-w-2xl">
               <Eyebrow>Discernment</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                A finding is only as defensible as the path between source
-                and conclusion.
+                A finding is only as strong as its path back to the source.
               </h2>
             </Reveal>
             <ul className="mt-12 grid gap-x-10 gap-y-5 sm:grid-cols-2">
@@ -497,8 +486,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 Chronology table
               </h3>
               <p className="mt-2 max-w-2xl text-sm text-smoke">
-                The same kind of record, laid out as a filterable,
-                source-linked timeline.
+                The same record as a filterable, source-linked timeline.
               </p>
               <div className="mt-6">
                 <DemonstrationExplorer variant={variant} />
@@ -516,9 +504,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 Priced below the decision it informs.
               </h2>
               <p className="mt-4 text-smoke">
-                One screening costs a fraction of one expert retainer — enough
-                to find out what is in the file before committing to the
-                larger spend.
+                One screening costs a fraction of an expert retainer.
               </p>
             </Reveal>
             <div className="mt-12 grid gap-6 sm:grid-cols-2">
@@ -534,9 +520,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                     </span>
                   </p>
                   <p className="mt-4 text-sm leading-6 text-smoke">
-                    Inventory, source-linked timeline, gap and contradiction
-                    flags, and source tracing — one case, one pass. The read
-                    before you decide on an expert.
+                    Inventory, timeline, gaps, contradictions, and source tracing. One case, one pass.
                   </p>
                   {paymentsLive ? (
                     <PayButton className="mt-6" label="Pay the screening fee" />
@@ -559,8 +543,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                     Custom
                   </p>
                   <p className="mt-4 text-sm leading-6 text-smoke">
-                    For firms screening cases regularly. Priced per case at
-                    volume — contact us for a firm rate.
+                    For firms with regular cases. Contact us for a volume rate.
                   </p>
                 </div>
               </Reveal>
@@ -590,8 +573,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 Submit a case for screening.
               </h2>
               <p className="mt-4 text-smoke">
-                A few details are enough to begin. No documents are uploaded
-                here — this just starts the conversation.
+                A few details to begin. No documents are uploaded here.
               </p>
             </Reveal>
 
@@ -602,7 +584,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                     number: "01",
                     title: "Submit",
                     description:
-                      "A few details about the case — no records required yet.",
+                      "A few case details. No records yet.",
                   },
                   {
                     number: "02",
@@ -649,11 +631,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 Megan Sunde
               </h2>
               <p className="mt-4 text-smoke">
-                Screening is done by one person, not a queue. Fifteen years
-                reading clinical records inside the practices that produce
-                them, trained in juror and open-source research methodology,
-                and certified in the framework this system&apos;s discipline
-                is built on.
+                One person, not a queue. 15+ years reading clinical records, trained in juror and open-source research.
               </p>
             </Reveal>
             <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -717,6 +695,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             </ul>
           </div>
         </section>
+        </div>
       </main>
 
       <footer className="glass-chrome border-t border-white/[0.06]">

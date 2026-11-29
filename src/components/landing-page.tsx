@@ -275,15 +275,13 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(200,169,104,0.08),transparent)]" />
           <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28">
             <div className="hero-glass-panel max-w-xl p-8 sm:p-10 lg:p-12">
-              <Eyebrow>Record-integrity intelligence</Eyebrow>
+              <Eyebrow>Case-file screening</Eyebrow>
               <h1 className="mt-6 max-w-xl font-display text-4xl leading-[1.15] tracking-tight text-ivory sm:text-5xl">
-                A conclusion is only as good as the record behind it.
+                We read the record before your expert does.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-smoke">
-                Full Disclosure Verdict screens a case file before an expert
-                reads it. We rebuild the timeline, keep every contradiction
-                visible, flag what is missing, and tie each finding to the
-                page it came from.
+                A timeline, the contradictions, and what&apos;s missing, each
+                with the page it came from.
               </p>
               <p className="mt-4 max-w-xl text-sm text-smoke">
                 {copy.heroSubline}

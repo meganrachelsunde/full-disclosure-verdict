@@ -18,6 +18,7 @@ import { PayButton } from "@/components/pay-button";
 import { HeroBookVideo } from "@/components/hero-book-video";
 import { ProcessBookVideo } from "@/components/process-book-video";
 import { Reveal } from "@/components/reveal";
+import { ScrollScreening } from "@/components/scroll-screening";
 import { DemonstrationExplorer } from "@/components/demonstration-explorer";
 import { DifferentiationToggle } from "@/components/differentiation-toggle";
 import { IntakeForm } from "@/components/intake-form";
@@ -455,25 +456,19 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                 Every item traces back to a source document.
               </p>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {capabilities.map(({ icon: Icon, title, description }) => (
-                <Reveal key={title}>
-                  <div className="glass-panel h-full p-6">
-                    <Icon
-                      className="size-6 text-gold"
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                    />
-                    <h3 className="mt-4 font-display text-lg text-ivory">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-smoke">
-                      {description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <ScrollScreening
+              steps={capabilities.map(({ icon: Icon, title, description }) => ({
+                icon: (
+                  <Icon
+                    className="size-6 text-gold"
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                  />
+                ),
+                title,
+                description,
+              }))}
+            />
           </div>
         </section>
 

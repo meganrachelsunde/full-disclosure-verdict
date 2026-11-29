@@ -62,7 +62,7 @@ export function ScrollScreening({ steps }: { steps: ScreeningStep[] }) {
             ref={(el) => {
               stepRefs.current[i] = el;
             }}
-            className={`screening-step flex min-h-0 flex-col justify-center border-l-2 py-8 pl-6 lg:min-h-[70vh] lg:py-0 ${
+            className={`screening-step flex min-h-0 flex-col justify-center border-l-2 py-6 pl-6 lg:min-h-[60vh] lg:py-0 ${
               active === i ? "border-gold" : "border-white/[0.08]"
             }`}
             data-active={active === i}

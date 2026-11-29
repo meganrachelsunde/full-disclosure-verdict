@@ -38,33 +38,28 @@ const discernmentPoints = [
 const capabilities = [
   {
     icon: FileStack,
-    title: "Record Inventory",
-    description:
-      "Every document received, indexed by origin, date range, and page count. Nothing in the file goes unaccounted for.",
+    title: "Inventory",
+    description: "Every document, counted and indexed.",
   },
   {
     icon: GitCommitVertical,
-    title: "Source-Linked Chronology",
-    description:
-      "What happened, in order, with every entry linked to the document and page it came from.",
+    title: "Chronology",
+    description: "Events in order, each tied to its page.",
   },
   {
     icon: SearchX,
-    title: "Missing-Document & Gap Detection",
-    description:
-      "Records that should be there and are not, plus unexplained breaks in the timeline — flagged for follow-up.",
+    title: "Gaps",
+    description: "What should be there and isn’t, flagged.",
   },
   {
     icon: ShieldAlert,
-    title: "Contradiction Preservation",
-    description:
-      "Entries that conflict are set side by side and left that way. We surface the conflict; we do not settle it.",
+    title: "Contradictions",
+    description: "Conflicts shown side by side, not settled.",
   },
   {
     icon: Users,
-    title: "Attorney & Licensed-Expert Handoff",
-    description:
-      "Citation-ready materials built for fast attorney review and a clean handoff to a licensed expert.",
+    title: "Handoff",
+    description: "Cited and ready for counsel or an expert.",
   },
 ];
 

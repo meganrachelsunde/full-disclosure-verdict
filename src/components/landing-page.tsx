@@ -566,56 +566,22 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
 
         {/* Get started */}
         <section id="get-started" className="border-b border-white/[0.06] bg-charcoal/18">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
+          <div className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
+            <Reveal>
               <Eyebrow>Get started</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-ivory">
                 Submit a case for screening.
               </h2>
-              <p className="mt-4 text-smoke">
-                A few details to begin. No documents are uploaded here.
+              <p className="mt-2 text-sm text-smoke">
+                Two short steps. No documents are uploaded here.
               </p>
             </Reveal>
 
-            <Reveal className="mt-10">
-              <ol className="grid gap-6 sm:grid-cols-3">
-                {[
-                  {
-                    number: "01",
-                    title: "Submit",
-                    description:
-                      "A few case details. No records yet.",
-                  },
-                  {
-                    number: "02",
-                    title: "Screening",
-                    description: "Reviewed within one business day.",
-                  },
-                  {
-                    number: "03",
-                    title: "Response",
-                    description: copy.getStartedStep3,
-                  },
-                ].map((step) => (
-                  <li key={step.number} className="glass-flat p-5">
-                    <span className="font-mono text-xs text-smoke">
-                      {step.number}
-                    </span>
-                    <p className="mt-2 font-display text-base text-ivory">
-                      {step.title}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-6 text-smoke">
-                      {step.description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-
-            <Reveal className="mt-10">
+            <Reveal className="mt-8">
               <IntakeForm
                 caseTypePlaceholder={copy.caseTypePlaceholder}
                 identifyingDetailsWarning={copy.identifyingDetailsWarning}
+                responseNote={copy.getStartedStep3}
                 variant={variant}
               />
             </Reveal>

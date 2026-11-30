@@ -46,30 +46,54 @@ function inputClasses() {
 }
 
 type Status = "idle" | "sending" | "sent" | "fallback";
+type Step = 0 | 1;
+
+const RAIL = ["Contact", "Case", "Screening"] as const;
 
 export function IntakeForm({
   variant,
   caseTypePlaceholder,
   identifyingDetailsWarning,
+  responseNote,
 }: {
   variant: PracticeAreaVariant;
   caseTypePlaceholder: string;
   identifyingDetailsWarning: string;
+  responseNote: string;
 }) {
   const [fields, setFields] = useState<Fields>(INITIAL);
   const [status, setStatus] = useState<Status>("idle");
+  const [step, setStep] = useState<Step>(0);
+  const [touched, setTouched] = useState(false);
   // Hidden from people; bots that fill every field fill this one too.
   const [trap, setTrap] = useState("");
+
+  const done = status === "sent" || status === "fallback";
+  const railIndex = done ? 2 : step;
+  const contactValid =
+    fields.name.trim() !== "" && /\S+@\S+\.\S+/.test(fields.email);
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((prev) => ({ ...prev, [key]: value }));
   }
 
+  function next() {
+    setTouched(true);
+    if (contactValid) setStep(1);
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (step === 0) {
+      next();
+      return;
+    }
     // One send per filled-in form: a second click after "Sent" does nothing.
     if (status === "sending" || status === "sent") return;
-    if (!fields.name || !fields.email) return;
+    if (!contactValid) {
+      setStep(0);
+      return;
+    }
 
     setStatus("sending");
     try {
@@ -88,7 +112,7 @@ export function IntakeForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="glass-panel relative overflow-hidden p-5 sm:p-7">
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="intake-website">Leave this field empty</label>
         <input
@@ -101,102 +125,135 @@ export function IntakeForm({
           onChange={(e) => setTrap(e.target.value)}
         />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="intake-name" className="text-xs font-medium text-ivory">
-            Name
-          </label>
-          <input
-            id="intake-name"
-            type="text"
-            required
-            value={fields.name}
-            onChange={(e) => update("name", e.target.value)}
-            className={`mt-1.5 ${inputClasses()}`}
-          />
-        </div>
-        <div>
-          <label htmlFor="intake-firm" className="text-xs font-medium text-ivory">
-            Firm / organization <span className="text-smoke">(optional)</span>
-          </label>
-          <input
-            id="intake-firm"
-            type="text"
-            value={fields.firm}
-            onChange={(e) => update("firm", e.target.value)}
-            className={`mt-1.5 ${inputClasses()}`}
-          />
-        </div>
-        <div>
-          <label htmlFor="intake-email" className="text-xs font-medium text-ivory">
-            Email
-          </label>
-          <input
-            id="intake-email"
-            type="email"
-            required
-            value={fields.email}
-            onChange={(e) => update("email", e.target.value)}
-            className={`mt-1.5 ${inputClasses()}`}
-          />
-        </div>
-        <div>
-          <label htmlFor="intake-phone" className="text-xs font-medium text-ivory">
-            Phone <span className="text-smoke">(optional)</span>
-          </label>
-          <input
-            id="intake-phone"
-            type="tel"
-            value={fields.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            className={`mt-1.5 ${inputClasses()}`}
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="intake-case-type" className="text-xs font-medium text-ivory">
-            Case type <span className="text-smoke">(optional)</span>
-          </label>
-          <input
-            id="intake-case-type"
-            type="text"
-            placeholder={caseTypePlaceholder}
-            value={fields.caseType}
-            onChange={(e) => update("caseType", e.target.value)}
-            className={`mt-1.5 ${inputClasses()}`}
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="intake-description" className="text-xs font-medium text-ivory">
-            Brief description <span className="text-smoke">(optional)</span>
-          </label>
-          <textarea
-            id="intake-description"
-            rows={4}
-            value={fields.description}
-            onChange={(e) => update("description", e.target.value)}
-            className={`mt-1.5 resize-none ${inputClasses()}`}
-          />
-          <p className="mt-1.5 text-xs text-smoke">{identifyingDetailsWarning}</p>
-        </div>
+
+      {/* Progress rail: replaces the three stacked step cards */}
+      <ol className="grid grid-cols-3 gap-2" aria-label="Progress">
+        {RAIL.map((label, i) => {
+          const state = i < railIndex ? "past" : i === railIndex ? "now" : "next";
+          return (
+            <li key={label} aria-current={state === "now" ? "step" : undefined}>
+              <button
+                type="button"
+                disabled={done || i === 2 || (i === 1 && !contactValid)}
+                onClick={() => (i === 1 ? next() : setStep(0))}
+                className="group block w-full text-left disabled:cursor-default"
+              >
+                <span
+                  className={`block h-[2px] rounded-full transition-colors duration-500 ${
+                    state === "next" ? "bg-white/10" : "bg-gold/80"
+                  }`}
+                />
+                <span className="mt-2 flex items-baseline gap-1.5">
+                  <span className="font-mono text-[10px] text-smoke">0{i + 1}</span>
+                  <span
+                    className={`text-xs tracking-wide transition-colors ${
+                      state === "now" ? "text-ivory" : "text-smoke"
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="mt-6">
+        {done ? (
+          <div key="done" className="intake-pane py-2">
+            <p className="font-display text-xl text-ivory">
+              {status === "sent" ? "Received." : "Opening your email."}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-smoke" aria-live="polite">
+              {status === "sent"
+                ? `Reviewed within one business day. ${responseNote}`
+                : `Your email client should open with these details. If nothing opens, send them to ${CONTACT_EMAIL}.`}
+            </p>
+          </div>
+        ) : step === 0 ? (
+          <div key="contact" className="intake-pane grid grid-cols-2 gap-x-3 gap-y-4">
+            <Field id="intake-name" label="Name" className="col-span-2 sm:col-span-1"
+              invalid={touched && fields.name.trim() === ""}>
+              <input id="intake-name" type="text" autoComplete="name" value={fields.name}
+                onChange={(e) => update("name", e.target.value)} className={inputClasses()} />
+            </Field>
+            <Field id="intake-email" label="Email" className="col-span-2 sm:col-span-1"
+              invalid={touched && !/\S+@\S+\.\S+/.test(fields.email)}>
+              <input id="intake-email" type="email" autoComplete="email" inputMode="email"
+                value={fields.email} onChange={(e) => update("email", e.target.value)}
+                className={inputClasses()} />
+            </Field>
+            <Field id="intake-firm" label="Firm" optional>
+              <input id="intake-firm" type="text" autoComplete="organization" value={fields.firm}
+                onChange={(e) => update("firm", e.target.value)} className={inputClasses()} />
+            </Field>
+            <Field id="intake-phone" label="Phone" optional>
+              <input id="intake-phone" type="tel" autoComplete="tel" value={fields.phone}
+                onChange={(e) => update("phone", e.target.value)} className={inputClasses()} />
+            </Field>
+          </div>
+        ) : (
+          <div key="case" className="intake-pane grid gap-y-4">
+            <Field id="intake-case-type" label="Case type" optional>
+              <input id="intake-case-type" type="text" placeholder={caseTypePlaceholder}
+                value={fields.caseType} onChange={(e) => update("caseType", e.target.value)}
+                className={inputClasses()} />
+            </Field>
+            <Field id="intake-description" label="Brief description" optional>
+              <textarea id="intake-description" rows={3} value={fields.description}
+                onChange={(e) => update("description", e.target.value)}
+                className={`resize-none ${inputClasses()}`} />
+              <p className="mt-1.5 text-[11px] leading-5 text-smoke">{identifyingDetailsWarning}</p>
+            </Field>
+          </div>
+        )}
       </div>
 
-      <div className="mt-6 flex flex-col gap-2">
-        <button
-          type="submit"
-          disabled={status === "sending" || status === "sent"}
-          className="inline-flex items-center justify-center rounded-md bg-ivory px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-ivory/90 disabled:opacity-60 sm:w-fit"
-        >
-          {status === "sending" ? "Sending…" : status === "sent" ? "Sent" : "Send screening request"}
-        </button>
-        <p className="text-xs text-smoke" aria-live="polite">
-          {status === "sent" &&
-            `Sent. We'll respond within one business day, or reach us directly at ${CONTACT_EMAIL}.`}
-          {status === "fallback" &&
-            `Opening your email client now with these details. If nothing opens, email them directly to ${CONTACT_EMAIL}.`}
-          {(status === "idle" || status === "sending") &&
-            "Submitting sends these details directly to our team — nothing is uploaded, and no documents are attached."}
-        </p>
-      </div>
+      {!done && (
+        <div className="mt-6 flex items-center gap-3">
+          {step === 1 && (
+            <button type="button" onClick={() => setStep(0)}
+              className="rounded-md border border-white/15 px-4 py-2.5 text-sm text-smoke transition-colors hover:text-ivory">
+              Back
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="inline-flex flex-1 items-center justify-center rounded-md bg-ivory px-5 py-2.5 text-sm font-medium text-obsidian transition-colors hover:bg-ivory/90 disabled:opacity-60 sm:flex-none"
+          >
+            {step === 0 ? "Continue" : status === "sending" ? "Sending…" : "Send screening request"}
+          </button>
+          <p className="hidden text-xs text-smoke sm:block">Nothing is uploaded.</p>
+        </div>
+      )}
     </form>
+  );
+}
+
+function Field({
+  id,
+  label,
+  optional,
+  invalid,
+  className = "",
+  children,
+}: {
+  id: string;
+  label: string;
+  optional?: boolean;
+  invalid?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={`${className} ${invalid ? "[&_input]:border-gold/60" : ""}`}>
+      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-xs font-medium text-ivory">
+        {label}
+        {optional && <span className="text-[10px] font-normal text-smoke">optional</span>}
+      </label>
+      {children}
+    </div>
   );
 }

@@ -1,67 +1,17 @@
 import Link from "next/link";
 import {
-  FileStack,
-  GitCommitVertical,
-  SearchX,
-  ShieldAlert,
-  Users,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { EvidencePlanes } from "@/components/evidence-planes";
 import { PayButton } from "@/components/pay-button";
 import { HeroBookVideo } from "@/components/hero-book-video";
 import { Reveal } from "@/components/reveal";
-import { ScrollScreening } from "@/components/scroll-screening";
-import { DemonstrationExplorer } from "@/components/demonstration-explorer";
-import { DifferentiationToggle } from "@/components/differentiation-toggle";
 import { IntakeForm } from "@/components/intake-form";
 import { PracticeAreaTabs } from "@/components/practice-area-tabs";
-import { LitigationExamination } from "@/components/litigation-examination";
 
 export type PracticeAreaVariant = "dental" | "litigation";
-
-const discernmentPoints = [
-  "Evidence stays separate from assertion.",
-  "Inference stays separate from fact.",
-  "Contradictions are preserved, not resolved.",
-  "Missing evidence is never counted as proof.",
-  "Uncertainty stays visible until a qualified human resolves it.",
-  "Both sides’ findings get the same scrutiny.",
-];
-
-const capabilities = [
-  {
-    icon: FileStack,
-    title: "Inventory",
-    description: "Every document, counted and indexed.",
-  },
-  {
-    icon: GitCommitVertical,
-    title: "Chronology",
-    description: "Events in order, each tied to its page.",
-  },
-  {
-    icon: SearchX,
-    title: "Gaps",
-    description: "What should be there and isn’t, flagged.",
-  },
-  {
-    icon: ShieldAlert,
-    title: "Contradictions",
-    description: "Conflicts shown side by side, not settled.",
-  },
-  {
-    icon: Users,
-    title: "Handoff",
-    description: "Cited and ready for counsel or an expert.",
-  },
-];
 
 const accountabilityTags = [
   {
@@ -137,7 +87,7 @@ const content: Record<
     heroSubline:
       "Dental and medical records, screened by a dental professional with 15+ years in practice.",
     nextStepParagraph:
-      "We don’t replace an expert witness. We give you a source-linked read so you can decide whether to retain one, and can introduce a vetted dental expert if the record calls for it.",
+      "Not a substitute for an expert witness. A source-linked read that tells you whether to retain one, and an introduction to a vetted dental expert if the record calls for it.",
     getStartedStep3:
       "Your results, plus a dental expert introduction if needed.",
     caseTypePlaceholder: "e.g., dental malpractice",
@@ -152,7 +102,7 @@ const content: Record<
     heroSubline:
       "For plaintiff and defense counsel — any case type, any party.",
     nextStepParagraph:
-      "We don’t replace an expert witness. We give you a source-linked read so you can decide whether to retain one, and can introduce a vetted expert if the record calls for it.",
+      "Not a substitute for an expert witness. A source-linked read that tells you whether to retain one, and an introduction to a vetted expert if the record calls for it.",
     getStartedStep3:
       "Your results, plus an expert introduction if needed.",
     caseTypePlaceholder: "e.g., personal injury, medical malpractice, contract dispute",
@@ -206,26 +156,11 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
               aria-label="Primary"
               className="hidden gap-8 text-sm text-smoke sm:flex"
             >
-              <a href="#process" className="transition-colors hover:text-ivory">
-                Process
-              </a>
               <a
                 href="#accountability"
                 className="transition-colors hover:text-ivory"
               >
                 Accountability
-              </a>
-              <a
-                href="#capabilities"
-                className="transition-colors hover:text-ivory"
-              >
-                Capabilities
-              </a>
-              <a
-                href="#demonstration"
-                className="transition-colors hover:text-ivory"
-              >
-                Demonstration
               </a>
               <Link
                 href="/case-study"
@@ -306,29 +241,14 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             band behind both. */}
         <div className="relative overflow-hidden border-b border-white/[0.06]">
 
-          {/* Process */}
-          <section id="process">
-            <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              <Eyebrow>The record</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                Every file looks complete until someone reads it.
-              </h2>
-              <p className="mt-4 text-smoke">
-                Page count is not proof. We mark what the record supports, where it contradicts itself, and what it never says.
-              </p>
-            </Reveal>
-            </div>
-          </section>
-
           {/* Accountability */}
           <section id="accountability">
             <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-24">
             <Reveal className="max-w-2xl">
               <Eyebrow>Accountability</Eyebrow>
               <h2 className="mt-4 font-display text-2xl leading-snug tracking-tight text-ivory sm:text-3xl">
-                Most tools organize the record. We test the conclusion
-                against it.
+                Most tools organize the record. This one tests the
+                conclusion against it.
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                 <p>
@@ -357,31 +277,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
           </section>
         </div>
 
-        {/* Differentiation */}
-        <section className="border-b border-white/[0.06] bg-charcoal/18">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              {variant === "litigation" ? (
-                <LitigationExamination />
-              ) : (
-                <>
-                  <Eyebrow>The difference</Eyebrow>
-                  <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                    Legal tools work from the record. We work on it.
-                  </h2>
-                  <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
-                    <p>
-                      Research, drafting, and strategy all assume the record is sound. We test that assumption.
-                    </p>
-                    
-                  </div>
-                  <DifferentiationToggle />
-                </>
-              )}
-            </Reveal>
-          </div>
-        </section>
-
         {/* Neutrality */}
         <section className="border-b border-white/[0.06]">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
@@ -399,113 +294,11 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
           </div>
         </section>
 
-        {/* Discernment */}
-        <section className="border-b border-white/[0.06] bg-charcoal/18">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              <Eyebrow>Discernment</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                A finding is only as strong as its path back to the source.
-              </h2>
-            </Reveal>
-            <ul className="mt-12 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-              {discernmentPoints.map((point) => (
-                <Reveal key={point}>
-                  <li className="flex gap-4 border-b border-white/[0.08] pb-5 text-base leading-7 text-ivory">
-                    <span
-                      className="mt-1 text-gold"
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Capabilities */}
-        <section id="capabilities" className="border-b border-white/[0.06]">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              <Eyebrow>What it organizes</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                The record does not testify until it is examined.
-              </h2>
-              <p className="mt-4 text-smoke">
-                Every item traces back to a source document.
-              </p>
-            </Reveal>
-            <ScrollScreening
-              steps={capabilities.map(({ icon: Icon, title, description }) => ({
-                icon: (
-                  <Icon
-                    className="size-6 text-gold"
-                    aria-hidden="true"
-                    strokeWidth={1.5}
-                  />
-                ),
-                title,
-                description,
-              }))}
-            />
-          </div>
-        </section>
-
-        {/* Fictional demonstration */}
-        <section
-          id="demonstration"
-          className="border-b border-white/[0.06] bg-charcoal/18"
-        >
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              <Badge
-                variant="outline"
-                className="mb-4 border-gold/40 text-gold"
-              >
-                {copy.demoBadge}
-              </Badge>
-              <h2 className="font-display text-3xl tracking-tight text-ivory">
-                Illustrative demonstration
-              </h2>
-              <p className="mt-4 text-smoke">{copy.demoDisclaimer}</p>
-            </Reveal>
-
-            <Reveal className="mt-14">
-              <div className="glass-panel p-6 sm:p-8">
-                <EvidencePlanes variant={variant} />
-              </div>
-            </Reveal>
-
-            <div className="my-14 border-t border-white/[0.06]" aria-hidden="true" />
-
-            <Reveal>
-              <h3 className="font-display text-xl tracking-tight text-ivory">
-                Chronology table
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm text-smoke">
-                The same record as a filterable, source-linked timeline.
-              </p>
-              <div className="mt-6">
-                <DemonstrationExplorer variant={variant} />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* Pricing */}
         <section id="pricing" className="border-b border-white/[0.06] bg-charcoal/18">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
             <Reveal className="max-w-2xl">
               <Eyebrow>Pricing</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                Priced below the decision it informs.
-              </h2>
-              <p className="mt-4 text-smoke">
-                One screening costs a fraction of an expert retainer.
-              </p>
             </Reveal>
             <div className="mt-12 grid gap-6 sm:grid-cols-2">
               <Reveal>
@@ -543,7 +336,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
                     Custom
                   </p>
                   <p className="mt-4 text-sm leading-6 text-smoke">
-                    For firms with regular cases. Contact us for a volume rate.
+                    For firms with regular cases. Ask for a volume rate.
                   </p>
                 </div>
               </Reveal>
@@ -557,7 +350,7 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             <Reveal className="max-w-2xl">
               <Eyebrow>Next step</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                We do not supply the opinion. We supply the expert.
+                Not the opinion. The introduction to the expert who gives it.
               </h2>
               <p className="mt-4 text-smoke">{copy.nextStepParagraph}</p>
             </Reveal>

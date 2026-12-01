@@ -18,7 +18,7 @@ export default function PaymentCancel() {
         </h1>
         <p className="mt-4 text-sm leading-6 text-smoke">
           You left Stripe before completing payment, so nothing was charged.
-          You can try again whenever you are ready, or reach us directly at
+          You can try again whenever you are ready, or reach Megan directly at
           megannicolesunde@gmail.com with any questions.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

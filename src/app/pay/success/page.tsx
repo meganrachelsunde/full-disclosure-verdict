@@ -18,8 +18,8 @@ export default function PaymentSuccess() {
         </h1>
         <p className="mt-4 text-sm leading-6 text-smoke">
           A receipt is on its way to your email from Stripe. If you have not
-          already submitted the case details, do that next and we will begin
-          the screening — reviewed within one business day.
+          already submitted the case details, do that next and the screening
+          begins — reviewed within one business day.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link

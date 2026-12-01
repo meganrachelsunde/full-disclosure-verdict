@@ -39,7 +39,7 @@ export function PayButton({
       {status === "error" && (
         <p className="mt-2 text-xs text-smoke" aria-live="polite">
           Payment is temporarily unavailable. Please try again shortly, or
-          reach us directly at megannicolesunde@gmail.com.
+          reach Megan directly at megannicolesunde@gmail.com.
         </p>
       )}
     </div>

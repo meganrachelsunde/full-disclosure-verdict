@@ -214,12 +214,11 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             <Reveal className="max-w-2xl">
               <Eyebrow>Accountability</Eyebrow>
               <h2 className="mt-4 font-display text-2xl leading-snug tracking-tight text-ivory sm:text-3xl">
-                Organizing a record is clerical. Testing a conclusion
-                against it is the work.
+                First the record. Then the reckoning.
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                 <p>
-                  Every finding is held against its source, its place in the timeline, whatever contradicts it, and whatever is missing.
+                  Every finding held to its source, its date, its contradictions, and its silences.
                 </p>
               </div>
             </Reveal>

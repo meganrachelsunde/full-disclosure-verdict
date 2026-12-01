@@ -1,10 +1,4 @@
 import Link from "next/link";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { PayButton } from "@/components/pay-button";
 import { HeroBookVideo } from "@/components/hero-book-video";
 import { Reveal } from "@/components/reveal";
@@ -13,33 +7,6 @@ import { PracticeAreaTabs } from "@/components/practice-area-tabs";
 
 export type PracticeAreaVariant = "dental" | "litigation";
 
-const accountabilityTags = [
-  {
-    label: "Source",
-    description:
-      "Every finding cites its document and page.",
-  },
-  {
-    label: "Chronology",
-    description:
-      "Findings stay in sequence, never reordered to fit a story.",
-  },
-  {
-    label: "Reasoning path",
-    description:
-      "The steps from document to finding stay visible.",
-  },
-  {
-    label: "Confidence level",
-    description:
-      "Each finding is marked supported, contradicted, incomplete, or unresolved.",
-  },
-  {
-    label: "Unresolved conflicts",
-    description:
-      "Conflicting sources stay side by side, unsettled.",
-  },
-];
 
 // Credentials held by Megan Sunde, grouped by what each one qualifies.
 // Every entry is a credential actually issued and on file — no titles are
@@ -247,31 +214,14 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             <Reveal className="max-w-2xl">
               <Eyebrow>Accountability</Eyebrow>
               <h2 className="mt-4 font-display text-2xl leading-snug tracking-tight text-ivory sm:text-3xl">
-                Most tools organize the record. This one tests the
-                conclusion against it.
+                Organizing a record is clerical. Testing a conclusion
+                against it is the work.
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
                 <p>
-                  Each finding is checked against its source, the timeline, what contradicts it, and what&apos;s missing.
+                  Every finding is held against its source, its place in the timeline, whatever contradicts it, and whatever is missing.
                 </p>
-                
               </div>
-              <Accordion multiple className="mt-8 border-t border-white/[0.08]">
-                {accountabilityTags.map((tag) => (
-                  <AccordionItem
-                    key={tag.label}
-                    value={tag.label}
-                    className="border-white/[0.08]"
-                  >
-                    <AccordionTrigger className="font-mono text-xs uppercase tracking-wider text-smoke hover:text-ivory">
-                      {tag.label}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-sm leading-6 text-smoke">
-                      {tag.description}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
             </Reveal>
             </div>
           </section>

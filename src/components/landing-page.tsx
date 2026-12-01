@@ -226,23 +226,6 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
           </section>
         </div>
 
-        {/* Neutrality */}
-        <section className="border-b border-white/[0.06]">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-            <Reveal className="max-w-2xl">
-              <Eyebrow>Same discipline</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                Evidence owes nothing to the side that offers it.
-              </h2>
-              <div className="mt-6 space-y-4 text-lg leading-8 text-smoke">
-                <p>
-                  Plaintiff or defense, the read is the same.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* Pricing */}
         <section id="pricing" className="border-b border-white/[0.06] bg-charcoal/18">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">

@@ -312,10 +312,10 @@ export function LandingPage({ variant }: { variant: PracticeAreaVariant }) {
             <Reveal className="max-w-2xl">
               <Eyebrow>The record</Eyebrow>
               <h2 className="mt-4 font-display text-3xl tracking-tight text-ivory">
-                The absence of gaps is not the presence of proof.
+                Every file looks complete until someone reads it.
               </h2>
               <p className="mt-4 text-smoke">
-                A full file isn&apos;t a read one. We show what it supports, where it conflicts, and what&apos;s still open.
+                Page count is not proof. We mark what the record supports, where it contradicts itself, and what it never says.
               </p>
             </Reveal>
             </div>
